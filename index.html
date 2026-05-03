@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gena's Universe — Música</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0b0f;
+    --bg2: #13131a;
+    --bg3: #1a1a24;
+    --accent1: #c8f547;
+    --accent2: #f547b8;
+    --accent3: #47d4f5;
+    --accent4: #f5a747;
+    --text: #f0eee8;
+    --muted: #7a7a8c;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite alternate;
+  }
+  .glow-1 { width: 500px; height: 500px; background: rgba(200,245,71,0.12); top: -100px; left: -150px; }
+  .glow-2 { width: 400px; height: 400px; background: rgba(245,71,184,0.1); bottom: -80px; right: -100px; animation-delay: -4s; }
+  .glow-3 { width: 300px; height: 300px; background: rgba(71,212,245,0.08); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -2s; }
+
+  @keyframes pulse {
+    0% { transform: scale(1) translate(0,0); opacity: 0.7; }
+    100% { transform: scale(1.2) translate(20px, -20px); opacity: 1; }
+  }
+
+  .glow-3 {
+    animation: pulse3 8s ease-in-out infinite alternate;
+  }
+  @keyframes pulse3 {
+    0% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+    100% { transform: translate(-45%,-55%) scale(1.3); opacity: 1; }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 10vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 1;
+    color: var(--text);
+  }
+
+  .hero-by {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--accent1);
+    margin-top: 1.5rem;
+    letter-spacing: 0.15em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    z-index: 1;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-accent {
+    margin-left: auto;
+    width: 40px;
+    height: 2px;
+    flex-shrink: 0;
+    border-radius: 1px;
+  }
+  .acc-green { background: var(--accent1); }
+  .acc-pink { background: var(--accent2); }
+  .acc-blue { background: var(--accent3); }
+  .acc-orange { background: var(--accent4); }
+
+  /* SONG GRID */
+  .song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .song-card {
+    background: var(--bg2);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.2s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .song-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--card-accent, var(--accent1));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.25s ease;
+  }
+
+  .song-card:hover {
+    background: var(--bg3);
+  }
+
+  .song-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .song-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .song-link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .song-platform {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  .song-arrow {
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .song-card:hover .song-arrow {
+    color: var(--card-accent, var(--accent1));
+    transform: translateX(4px);
+  }
+
+  /* PLAYLISTS */
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .playlist-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .playlist-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent1));
+  }
+
+  .playlist-card:hover {
+    background: var(--bg3);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .playlist-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .playlist-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .playlist-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent1));
+    margin-top: auto;
+  }
+
+  /* BREAKCORE MULTI */
+  .breakcore-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .breakcore-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.2s;
+  }
+
+  .breakcore-item:hover { background: var(--bg3); }
+
+  .breakcore-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: rgba(245,71,184,0.3);
+    font-family: 'Syne', sans-serif;
+    min-width: 40px;
+  }
+
+  .breakcore-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .breakcore-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer span {
+    color: var(--accent1);
+  }
+
+  /* ANIMATE IN */
+  .section {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.25s; }
+  .section:nth-child(3) { animation-delay: 0.4s; }
+  .section:nth-child(4) { animation-delay: 0.55s; }
+  .section:nth-child(5) { animation-delay: 0.7s; }
+  .section:nth-child(6) { animation-delay: 0.85s; }
+  .section:nth-child(7) { animation-delay: 1s; }
+
+  @media (max-width: 600px) {
+    .song-grid { grid-template-columns: 1fr; }
+    .playlist-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="hero-glow glow-3"></div>
+  <h1 class="hero-title">Mis gustos Musicales</h1>
+  <p class="hero-by">Por Gena</p>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <!-- FNF -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01 —</span>
+      <h2 class="section-title">Friday Night Funkin'</h2>
+      <div class="section-accent acc-green"></div>
+    </div>
+    <div class="song-grid">
+      <a href="https://www.youtube.com/watch?v=mrUUJsXDROI" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Fernan FNF Bite</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=_X0NQmYMAXQ&list=RD_X0NQmYMAXQ&start_radio=1" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Ferocious but all do you accept</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=F07qlPBYeaU&list=RDF07qlPBYeaU&start_radio=1" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Directional FNF</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=KJNKSIS22mw" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">True-o-Fangirl</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=nV1FACt9I4A" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Missigno FNF</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=Go_Gpjsbekc" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Scopomania FNF</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=Y4lyLjjpjR0&list=RDY4lyLjjpjR0&start_radio=1" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Clown</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=m_YYOr1zT6M" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Kalampokiphobia</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=1cH4RgFa-io" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Object Smashers</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://youtu.be/5k6PIQUAITc?si=zie9A4kGmLuEdFgS" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Floccinaucinihilipilificationphobia</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=cz4qJRadQJg" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Alibi</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SONIC -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02 —</span>
+      <h2 class="section-title">Sonic the Hedgehog</h2>
+      <div class="section-accent acc-blue"></div>
+    </div>
+    <div class="song-grid">
+      <a href="https://www.youtube.com/watch?v=0BGXdZHhmTM" target="_blank" class="song-card" style="--card-accent: var(--accent3)">
+        <div class="song-name">Egg Rocket Zone Remix</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=WQpC8lPM5uQ" target="_blank" class="song-card" style="--card-accent: var(--accent3)">
+        <div class="song-name">Sonic Advance 2 — Boss Theme</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=T5NK22zIL5M" target="_blank" class="song-card" style="--card-accent: var(--accent3)">
+        <div class="song-name">Subterfuge (with lyrics)</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://open.spotify.com/playlist/3BKPp48MOfyGnpvv7N5s1f?si=754f65003cdc4004" target="_blank" class="song-card" style="--card-accent: var(--accent3)">
+        <div class="song-name">&#9654; Playlist completa en Spotify</div>
+        <div class="song-link-row"><span class="song-platform">Spotify</span><span class="song-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- BALDI'S BASICS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03 —</span>
+      <h2 class="section-title">Baldi's Basics</h2>
+      <div class="section-accent acc-orange"></div>
+    </div>
+    <div class="song-grid">
+      <a href="https://www.youtube.com/watch?v=NzxIik2Rd44" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Schoolhouse Trouble! Remix</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=fd4VrrjNgqo" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Baldi's Basics Forest Musical</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=WwR9H0AlE8s" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Bad Math — Fanmade Chase Theme</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=PaoFEp9kP68&list=PL2sXjW52XBOVietbljVR8NZ8penzZO1io&index=10" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">School House Trouble</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=Fdu3rPIhb28" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">You're Mine</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DOORS & OTROS JUEGOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04 —</span>
+      <h2 class="section-title">Doors & Otros</h2>
+      <div class="section-accent acc-pink"></div>
+    </div>
+    <div class="song-grid">
+      <a href="https://www.youtube.com/watch?v=bGLPnD9_lQA" target="_blank" class="song-card" style="--card-accent: var(--accent2)">
+        <div class="song-name">Seek Chase Theme Remix</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=4jBJ83kTmXE" target="_blank" class="song-card" style="--card-accent: var(--accent2)">
+        <div class="song-name">Dam Seek</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=uHc_BWh6CB8" target="_blank" class="song-card" style="--card-accent: var(--accent2)">
+        <div class="song-name">Sinner's Plea</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=hoph9xz1JSs" target="_blank" class="song-card" style="--card-accent: var(--accent2)">
+        <div class="song-name">Death Angel</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://open.spotify.com/playlist/4jq4wn1j7rBzkAvjhDI8MF?si=3bf2155b2db344c6" target="_blank" class="song-card" style="--card-accent: var(--accent2)">
+        <div class="song-name">&#9654; Playlist Doors en Spotify</div>
+        <div class="song-link-row"><span class="song-platform">Spotify</span><span class="song-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- GEOMETRY DASH -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05 —</span>
+      <h2 class="section-title">Geometry Dash</h2>
+      <div class="section-accent acc-green"></div>
+    </div>
+    <div class="song-grid">
+      <a href="https://www.youtube.com/watch?v=a2IxVtiNmkQ" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">Limbo GD</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://open.spotify.com/playlist/0bEjya7xC7WcQeSyku2uIX?si=e400eada19044850" target="_blank" class="song-card" style="--card-accent: var(--accent1)">
+        <div class="song-name">&#9654; Geometry Dash — Playlist Spotify</div>
+        <div class="song-link-row"><span class="song-platform">Spotify</span><span class="song-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- OTRAS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">06 —</span>
+      <h2 class="section-title">Otras</h2>
+      <div class="section-accent acc-orange"></div>
+    </div>
+    <div class="song-grid">
+      <a href="https://www.youtube.com/watch?v=bm3CwJy7Le8" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Pushing Onwards</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=FbZZKlrG-ic" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Neil Bossfight OST</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=ms_8Yfjcymk" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Search Party</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=ew2WqEDhm4A" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Search Party Chiptune</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=RE8kx7N0TEY" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Fancy Pants Adventure</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=ZstsPUKT5CI" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Build Our Machine</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=wmbUiclx4eU" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">2017x Chase Theme</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=js8q1lH3wI0&t=764s" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Fogborn — John Theme</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=P0axJfagxnc" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Romp.Fla</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=EA_T-4p7XDQ" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Mr Virtual — Old Chase Theme</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=hiRacdl02w4" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">You're an Idiot</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=9POpD1Lp2_I&list=PLA3BrnKgSSVRrouv2BuMA6vBCNvfpuOr0&index=22" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">PDTA Bebe — Tema</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=0x2Wbl3Mlz4" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Lap 10</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=D4HlerJUZLw" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Lap 4</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=yanwIwtlzEI" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">Final Battle</div>
+        <div class="song-link-row"><span class="song-platform">YouTube</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://open.spotify.com/playlist/71ku8VdXRJN1GsPKkzmFdM?si=4c71bed1ec394366" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">&#9654; Otras — Playlist Spotify</div>
+        <div class="song-link-row"><span class="song-platform">Spotify</span><span class="song-arrow">→</span></div>
+      </a>
+      <a href="https://open.spotify.com/playlist/4MnTH4ZlOas5oimMBg2UL0?si=1971f2a801e641b9" target="_blank" class="song-card" style="--card-accent: var(--accent4)">
+        <div class="song-name">&#9654; Spooky's Mansion — Playlist Spotify</div>
+        <div class="song-link-row"><span class="song-platform">Spotify</span><span class="song-arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- BREAKCORE -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">07 —</span>
+      <h2 class="section-title">Breakcore</h2>
+      <div class="section-accent acc-pink"></div>
+    </div>
+    <div class="breakcore-section">
+      <a href="https://open.spotify.com/playlist/4J9mD4c0io1GpCbdvcyGuP?si=164b2c65f67b4e19" target="_blank" class="breakcore-item">
+        <div class="breakcore-num">01</div>
+        <div>
+          <div class="breakcore-label">Breakcore Vol. I</div>
+          <div class="breakcore-sub">Spotify Playlist</div>
+        </div>
+        <span style="margin-left:auto; color: var(--accent2); font-size: 14px;">→</span>
+      </a>
+      <a href="https://open.spotify.com/playlist/2SDPHH63uVs1asbj2XOCru?si=9417d8b9e4194052" target="_blank" class="breakcore-item">
+        <div class="breakcore-num">02</div>
+        <div>
+          <div class="breakcore-label">Breakcore Vol. II</div>
+          <div class="breakcore-sub">Spotify Playlist</div>
+        </div>
+        <span style="margin-left:auto; color: var(--accent2); font-size: 14px;">→</span>
+      </a>
+      <a href="https://open.spotify.com/playlist/0d0V5ApKWqgYs69aR5rarF?si=bf6fc050abb14ea2" target="_blank" class="breakcore-item">
+        <div class="breakcore-num">03</div>
+        <div>
+          <div class="breakcore-label">Breakcore Vol. III</div>
+          <div class="breakcore-sub">Spotify Playlist</div>
+        </div>
+        <span style="margin-left:auto; color: var(--accent2); font-size: 14px;">→</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Curado con amor por <span>Gena</span> · Todos los derechos de las canciones a sus respectivos autores
+</footer>
+
+</body>
+</html>
